@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memecoin site</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bungee@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<script>
+/* =====================================================================================
+   EDIT THIS PART FOR EACH COIN. Everything on the page comes from these lines.
+   Keep the quotes and commas. Leave a value empty ("") to hide that part of the site.
+   ===================================================================================== */
+const CONFIG = {
+  demo: true,                         // true shows a "demo site" bar. Set to false for a real client.
+  name: "Snoozy",                     // the coin's name
+  ticker: "SNOOZ",                    // without the $
+  tagline: "The sleepiest cat on Solana. Wakes up for exactly one thing: the next candle.",
+  logo: "",                           // logo file next to this page (like "logo.png") or a link. Empty = drawn cat.
+  contract: "",                       // the contract address (CA). Empty shows "coming soon".
+  theme: "neon",                      // "neon", "sunset", "ocean" or "sunny"
+  buyUrl: "https://jup.ag",           // where the Buy buttons go (Jupiter, pump.fun, Raydium...)
+  buyLabel: "Buy on Jupiter",
+  dexPair: "",                        // DexScreener PAIR address for the live chart. Empty = "chart soon" card.
+  links: {                            // community links (empty ones are hidden)
+    x: "https://x.com",
+    telegram: "https://t.me",
+    dexscreener: "https://dexscreener.com/solana",
+    pumpfun: ""
+  },
+  about: [
+    "Snoozy doesn't chase pumps. Snoozy naps through them, wakes up, stretches, and checks the chart.",
+    "No team wallet, no roadmap promises, no utility. Just one very sleepy cat and a community that gets it."
+  ],
+  tokenomics: {                       // write exactly what the team tells you
+    supply: "1,000,000,000",
+    tax: "0% buy / 0% sell",
+    liquidity: "Burned",
+    mint: "Revoked"
+  },
+  allocation: [                       // [label, percent] shown as a ring; the percents should add up to 100
+    ["Liquidity pool", 90],
+    ["Community & marketing", 10]
+  ],
+  roadmap: [                          // empty list [] hides the roadmap
+    { title: "Phase 1: Wake up", items: ["Launch", "Website and socials", "First 1,000 holders"] },
+    { title: "Phase 2: Stretch", items: ["Community memes", "DexScreener profile", "5,000 holders"] },
+    { title: "Phase 3: Nap again", items: ["Whatever the community votes for"] }
+  ],
+  credit: { text: "Site by FlakyMakes Studio", url: "" }   // your credit in the footer (url optional)
+};
+/* ===================================================================================== */
+</script>
+<style>
+:root { --bg:#0B0F0A; --surface:#141B12; --surface2:#1C2619; --text:#F2FFE8; --muted:#A9B8A0; --accent:#B6FF3B; --accent2:#FF4FD8; --line:rgba(255,255,255,.10); --on-accent:#0B0F0A; }
+body.theme-sunset { --bg:#22091F; --surface:#2F1029; --surface2:#3D1535; --text:#FFF1E6; --muted:#E2B9C9; --accent:#FFB703; --accent2:#FB5607; --line:rgba(255,255,255,.12); --on-accent:#22091F; }
+body.theme-ocean  { --bg:#04111F; --surface:#0A1C31; --surface2:#0F2742; --text:#EAF6FF; --muted:#9FB7CC; --accent:#38BDF8; --accent2:#A78BFA; --line:rgba(255,255,255,.10); --on-accent:#04111F; }
+body.theme-sunny  { --bg:#FFF6D6; --surface:#FFFFFF; --surface2:#FFF0B3; --text:#2A1A00; --muted:#6B5A3A; --accent:#FF7A00; --accent2:#2BB673; --line:rgba(42,26,0,.12); --on-accent:#FFFFFF; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+a { color: inherit; }
+.wrap { width: min(1100px, 92vw); margin: 0 auto; }
+.display { font-family: "Bungee", "Impact", "Arial Black", sans-serif; letter-spacing: .01em; }
+.demo-bar { background: var(--accent2); color: #fff; text-align: center; font-weight: 800; font-size: 13px; padding: 7px 10px; }
+nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 20px; }
+.brand .mini { width: 36px; height: 36px; }
+.menu { display: flex; gap: 18px; margin-left: auto; }
+.menu a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 14px; }
+.menu a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 800; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 15px; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.ghost { border-color: var(--line); background: var(--surface); color: var(--text); }
+.hero { padding: 64px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.ticker-tag { display: inline-block; background: var(--surface2); color: var(--accent); font-weight: 800; padding: 6px 12px; border-radius: 999px; font-size: 14px; border: 1px solid var(--line); }
+h1 { font-size: clamp(44px, 7vw, 86px); line-height: .95; margin: 16px 0 14px; color: var(--text); }
+h1 .tick { color: var(--accent); }
+.tagline { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 560px; margin: 0 0 24px; }
+.ca { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 10px 10px 16px; max-width: 580px; margin-bottom: 22px; }
+.ca .label { font-weight: 800; color: var(--accent); font-size: 13px; }
+.ca code { flex: 1; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; color: var(--text); }
+.ca button { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 800; padding: 9px 14px; border-radius: 12px; cursor: pointer; }
+.ca button[disabled] { opacity: .45; cursor: default; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.logo-big { width: min(420px, 80vw); aspect-ratio: 1; margin: 0 auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.35)); animation: bob 4s ease-in-out infinite; }
+.logo-big img, .brand img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+@keyframes bob { 50% { transform: translateY(-12px) rotate(-2deg); } }
+.marquee { overflow: hidden; border-block: 2px solid var(--line); background: var(--accent); color: var(--on-accent); }
+.marquee .track { display: flex; width: max-content; animation: scroll 28s linear infinite; }
+.marquee span { font-family: "Bungee", "Impact", sans-serif; font-size: 22px; padding: 12px 22px; white-space: nowrap; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+section { padding: 72px 0; }
+h2 { font-size: clamp(30px, 4vw, 44px); margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 30px; max-width: 640px; }
+.about p { font-size: 18px; max-width: 760px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.step .n { width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-family: "Bungee", sans-serif; font-size: 18px; margin-bottom: 14px; }
+.step h3 { margin: 0 0 6px; font-size: 18px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+.tok { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stat .k { color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.stat .v { font-size: 22px; font-weight: 800; margin-top: 4px; }
+.ring-box { display: flex; align-items: center; gap: 26px; justify-content: center; flex-wrap: wrap; }
+.ring { width: 220px; height: 220px; border-radius: 50%; position: relative; }
+.ring::after { content: ""; position: absolute; inset: 34px; border-radius: 50%; background: var(--bg); }
+.legend { list-style: none; padding: 0; margin: 0; }
+.legend li { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-weight: 700; }
+.legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.chart-frame { width: 100%; height: 520px; border: 0; border-radius: 20px; background: var(--surface); }
+.chart-soon { text-align: center; padding: 60px 20px; }
+.road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.road h3 { margin: 0 0 10px; color: var(--accent); }
+.road ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.social { display: flex; flex-wrap: wrap; gap: 14px; }
+.social a { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; font-weight: 800; font-size: 17px; }
+.social a:hover { border-color: var(--accent); }
+.social svg { width: 24px; height: 24px; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 46px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: grid; gap: 10px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--accent); color: var(--on-accent); font-weight: 800; padding: 10px 18px; border-radius: 999px; opacity: 0; transition: .25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+@media (max-width: 860px) {
+  .menu { display: none; }
+  nav .btn { margin-left: auto; }
+  .hero .wrap, .tok { grid-template-columns: 1fr; }
+  .hero { padding-top: 36px; }
+  .logo-big { width: min(300px, 70vw); grid-row: 1; }
+  .steps, .road { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .steps, .road, .stats { grid-template-columns: 1fr; }
+  nav .btn { padding: 9px 14px; font-size: 14px; }
+  .chart-frame { height: 440px; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-big, .marquee .track { animation: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast">Copied!</div>
+<script>
+(function () {
+  const C = CONFIG;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+  const url = u => /^https?:\/\//i.test(u || "") ? esc(u) : (u ? esc(u) : "#");
+  const T = esc(C.ticker), N = esc(C.name);
+  document.body.className = "theme-" + (["neon","sunset","ocean","sunny"].includes(C.theme) ? C.theme : "neon");
+  document.title = `$${C.ticker} | ${C.name}`;
+  document.querySelector('meta[name="description"]').setAttribute("content", `${C.name} ($${C.ticker}) on Solana. ${C.tagline || ""}`);
+
+  const cat = `<svg viewBox="0 0 200 200" role="img" aria-label="${N} logo" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="96" fill="var(--surface2)" stroke="var(--accent)" stroke-width="6"/>
+    <path d="M46 84 L58 34 L90 64 Z" fill="var(--accent)"/><path d="M154 84 L142 34 L110 64 Z" fill="var(--accent)"/>
+    <ellipse cx="100" cy="112" rx="62" ry="54" fill="var(--accent)"/>
+    <path d="M70 108 q12 10 24 0" stroke="var(--on-accent)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M106 108 q12 10 24 0" stroke="var(--on-accent)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M94 126 h12 l-6 7 z" fill="var(--accent2)"/>
+    <path d="M100 133 q-8 9 -16 4 M100 133 q8 9 16 4" stroke="var(--on-accent)" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="150" y="58" font-family="Bungee, Impact, sans-serif" font-size="26" fill="var(--accent2)">z</text>
+    <text x="166" y="38" font-family="Bungee, Impact, sans-serif" font-size="18" fill="var(--accent2)">z</text></svg>`;
+  const logo = C.logo ? `<img src="${url(C.logo)}" alt="${N} logo">` : cat;
+
+  const icons = {
+    x: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h4.6l4.1 5.8L17.7 3H20l-6.1 7.1L21 21h-4.6l-4.5-6.3L6.4 21H4l6.9-8z"/></svg>`,
+    telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.8 3.5c.8.6 1.9.1 2.1-.9L23 4.9c.2-1-.7-1.8-1.5-1.4ZM9.6 14.2l8.6-7.6-10.5 6.4"/></svg>`,
+    dexscreener: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg>`,
+    pumpfun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-30 12 12)"/></svg>`
+  };
+  const names = { x: "X (Twitter)", telegram: "Telegram", dexscreener: "DexScreener", pumpfun: "pump.fun" };
+  const socials = Object.entries(C.links || {}).filter(([k, v]) => v && icons[k])
+    .map(([k, v]) => `<a href="${url(v)}" target="_blank" rel="noopener">${icons[k]}${names[k]}</a>`).join("");
+
+  const ca = C.contract ? esc(C.contract) : "Coming soon";
+  const colors = ["var(--accent)", "var(--accent2)", "var(--muted)", "var(--surface2)", "var(--text)"];
+  let start = 0;
+  const parts = (C.allocation || []).map(([label, pct], i) => {
+    const seg = `${colors[i % colors.length]} ${start}% ${start + Number(pct)}%`; start += Number(pct); return seg; });
+  const ring = parts.length ? `<div class="ring-box"><div class="ring" style="background: conic-gradient(${parts.join(",")})"></div>
+    <ul class="legend">${(C.allocation || []).map(([l, p], i) => `<li><i style="background:${colors[i % colors.length]}"></i>${esc(l)} · ${esc(p)}%</li>`).join("")}</ul></div>` : "";
+  const tk = C.tokenomics || {};
+  const statNames = { supply: "Total supply", tax: "Tax", liquidity: "Liquidity", mint: "Mint authority" };
+  const stats = Object.keys(statNames).filter(k => tk[k]).map(k => `<div class="card stat"><div class="k">${statNames[k]}</div><div class="v">${esc(tk[k])}</div></div>`).join("");
+  const chart = C.dexPair
+    ? `<iframe class="chart-frame" src="https://dexscreener.com/solana/${encodeURIComponent(C.dexPair)}?embed=1&theme=dark&info=0" title="$${T} live chart" loading="lazy"></iframe>`
+    : `<div class="card chart-soon"><h3 class="display">Chart loading soon</h3><p class="sub" style="margin:0 auto">The live chart shows here once $${T} is trading.</p></div>`;
+  const road = (C.roadmap || []).length ? `<section id="roadmap"><div class="wrap"><h2 class="display">Roadmap</h2><p class="sub">Plans, not promises.</p>
+    <div class="road">${C.roadmap.map(r => `<div class="card"><h3>${esc(r.title)}</h3><ul>${(r.items || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div></div></section>` : "";
+  const marquee = Array(16).fill(`<span>$${T} ✦</span>`).join("");
+  const buy = `<a class="btn primary" href="${url(C.buyUrl)}" target="_blank" rel="noopener">${esc(C.buyLabel || "Buy")}</a>`;
+  const credit = C.credit && C.credit.text ? (C.credit.url ? `<a href="${url(C.credit.url)}" target="_blank" rel="noopener">${esc(C.credit.text)}</a>` : esc(C.credit.text)) : "";
+
+  document.getElementById("app").innerHTML = `
+  ${C.demo ? `<div class="demo-bar">DEMO SITE · sample coin made up for a portfolio · not a real token</div>` : ""}
+  <nav><div class="wrap"><a class="brand display" href="#top"><span class="mini">${logo}</span>$${T}</a>
+    <div class="menu"><a href="#about">About</a><a href="#buy">How to buy</a><a href="#tokenomics">Tokenomics</a><a href="#chart">Chart</a>${road ? `<a href="#roadmap">Roadmap</a>` : ""}<a href="#community">Community</a></div>
+    ${buy}</div></nav>
+  <header class="hero" id="top"><div class="wrap">
+    <div><span class="ticker-tag">$${T} on Solana</span><h1 class="display">${N} <span class="tick">$${T}</span></h1>
+      <p class="tagline">${esc(C.tagline)}</p>
+      <div class="ca"><span class="label">CA</span><code id="ca">${ca}</code><button id="copy" ${C.contract ? "" : "disabled"}>Copy</button></div>
+      <div class="cta">${buy}${C.links && C.links.dexscreener ? `<a class="btn ghost" href="${url(C.links.dexscreener)}" target="_blank" rel="noopener">Chart</a>` : ""}${C.links && C.links.telegram ? `<a class="btn ghost" href="${url(C.links.telegram)}" target="_blank" rel="noopener">Join Telegram</a>` : ""}</div></div>
+    <div class="logo-big">${logo}</div></div></header>
+  <div class="marquee" aria-hidden="true"><div class="track">${marquee}${marquee}</div></div>
+  <section id="about" class="about"><div class="wrap"><h2 class="display">About $${T}</h2>${(C.about || []).map(p => `<p>${esc(p)}</p>`).join("")}</div></section>
+  <section id="buy"><div class="wrap"><h2 class="display">How to buy</h2><p class="sub">Four steps. Always check the contract address matches the one on this page.</p>
+    <div class="steps">
+      <div class="card step"><div class="n">1</div><h3>Get a wallet</h3><p>Download Phantom or another Solana wallet. Write down your recovery phrase and never share it.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Get SOL</h3><p>Buy SOL in your wallet, or send it from an exchange you use.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Open the swap</h3><p>Go to ${esc(C.buyLabel ? C.buyLabel.replace(/^Buy on /i, "") : "the swap page")} and connect your wallet.</p></div>
+      <div class="card step"><div class="n">4</div><h3>Swap for $${T}</h3><p>Paste the contract address, pick how much SOL to swap, and confirm.</p></div>
+    </div></div></section>
+  <section id="tokenomics"><div class="wrap"><h2 class="display">Tokenomics</h2><p class="sub">As stated by the ${N} team.</p>
+    <div class="tok"><div class="stats">${stats}</div>${ring}</div></div></section>
+  <section id="chart"><div class="wrap"><h2 class="display">Chart</h2>${chart}</div></section>
+  ${road}
+  <section id="community"><div class="wrap"><h2 class="display">Join the ${N} community</h2><p class="sub">Memes, updates and the people who get it.</p>
+    <div class="social">${socials}</div></div></section>
+  <footer><div class="wrap"><div><b>$${T}</b> is a memecoin with no intrinsic value or expectation of financial return. Nothing on this site is financial advice. Only spend what you can afford to lose.</div>
+    <div>© ${new Date().getFullYear()} ${N}${credit ? " · " + credit : ""}</div></div></footer>`;
+
+  const btn = document.getElementById("copy");
+  if (btn && C.contract) btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(C.contract); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("ca")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); }
+    const t = document.getElementById("toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1400);
+  });
+})();
+</script>
+</body>
+</html>
