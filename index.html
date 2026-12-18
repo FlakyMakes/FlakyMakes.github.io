@@ -66,6 +66,8 @@ a { color: inherit; }
 .wrap { width: min(1100px, 92vw); margin: 0 auto; }
 .display { font-family: "Bungee", "Impact", "Arial Black", sans-serif; letter-spacing: .01em; }
 .demo-bar { background: var(--accent2); color: #fff; text-align: center; font-weight: 800; font-size: 13px; padding: 7px 10px; }
+.demo-bar a { display: inline-block; margin: 2px 0 2px 8px; padding: 3px 12px; border-radius: 999px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.6); color: #fff; text-decoration: none; white-space: nowrap; }
+.demo-bar a:hover { background: rgba(0,0,0,.45); }
 nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 20px; }
@@ -199,7 +201,7 @@ footer .wrap { display: grid; gap: 10px; }
   const credit = C.credit && C.credit.text ? (C.credit.url ? `<a href="${url(C.credit.url)}" target="_blank" rel="noopener">${esc(C.credit.text)}</a>` : esc(C.credit.text)) : "";
 
   document.getElementById("app").innerHTML = `
-  ${C.demo ? `<div class="demo-bar">DEMO SITE · sample coin made up for a portfolio · not a real token</div>` : ""}
+  ${C.demo ? `<div class="demo-bar">DEMO SITE · sample coin made up for a portfolio · not a real token <a href="https://flakymakes.github.io/premium.html">See the Premium version →</a></div>` : ""}
   <nav><div class="wrap"><a class="brand display" href="#top"><span class="mini">${logo}</span>$${T}</a>
     <div class="menu"><a href="#about">About</a><a href="#buy">How to buy</a><a href="#tokenomics">Tokenomics</a><a href="#chart">Chart</a>${road ? `<a href="#roadmap">Roadmap</a>` : ""}<a href="#community">Community</a></div>
     ${buy}</div></nav>
